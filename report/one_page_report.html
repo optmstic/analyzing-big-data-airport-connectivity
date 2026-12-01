@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portugal's air connectivity, 2016-2026 - one-page report</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.2pt; line-height: 1.27; color: #1c2430; margin: 0; }
+  h1 { font-size: 17pt; margin: 0; color: #2B2F31; }
+  .sub { font-size: 9.2pt; color: #5B6062; margin: 1px 0 0 0; }
+  .meta { font-size: 7.8pt; color: #5B6062; margin-top: 3px; }
+  .rule { border-top: 3px solid #BED62F; margin: 6px 0 7px 0; }
+  h2 { font-size: 9.6pt; color: #2B2F31; margin: 7px 0 3px 0; text-transform: uppercase; letter-spacing: .3px; }
+  p { margin: 0 0 4px 0; }
+  ul { margin: 0 0 3px 0; padding-left: 13px; }
+  li { margin-bottom: 1.6px; }
+  .cols { display: flex; gap: 12px; }
+  .col { flex: 1; min-width: 0; }
+  .kpis { display: flex; gap: 6px; margin: 2px 0 6px 0; }
+  .kpi { flex: 1; background: #EEF1E6; border-left: 3px solid #2B2F31; padding: 4px 6px; }
+  .kpi b { display: block; font-size: 13pt; color: #2B2F31; line-height: 1.1; }
+  .kpi span { font-size: 7.3pt; color: #5B6062; }
+  img { width: 100%; display: block; max-height: 38mm; object-fit: contain; }
+  .cap { font-size: 7.2pt; color: #5B6062; margin: 1px 0 4px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 7.9pt; }
+  th, td { text-align: left; padding: 2px 4px; border-bottom: 1px solid #DFE3D6; vertical-align: top; }
+  th { background: #EEF1E6; color: #2B2F31; }
+  td.n { text-align: right; white-space: nowrap; }
+  .bigidea { background: #eef3e0; border-left: 5px solid #BED62F; padding: 6px 9px; margin-bottom: 6px; font-size: 8.4pt; }
+  .conclusion { background: #2B2F31; color: #F5F6F1; padding: 6px 9px; margin: 6px 0; }
+  .conclusion h2 { color: #BED62F; margin-top: 0; }
+  li.means { list-style: none; margin-left: -13px; border-left: 4px solid #BED62F; padding-left: 7px; }
+  .foot { font-size: 7.1pt; color: #5B6062; border-top: 1px solid #DFE3D6; margin-top: 5px; padding-top: 3px; }
+</style>
+</head>
+<body>
+<h1>Portugal's air connectivity, 2016-2026</h1>
+<p class="sub">A small lakehouse on Apache Spark and Databricks Free Edition</p>
+<p class="meta">Analyzing Big Data 2026-2027 &nbsp;|&nbsp; NOVA IMS &nbsp;|&nbsp; Project &nbsp;|&nbsp; <i>Student name and number</i></p>
+<div class="rule"></div>
+
+<div class="bigidea">
+  <b>The big idea.</b> I took official European statistics about flights and used them to answer three questions about
+  Portugal: where you can fly, where the passengers are, and how traffic is changing. Spark was needed because one step,
+  combining every route with every other route, creates almost a million rows.
+</div>
+
+<div class="cols">
+<div class="col">
+  <h2>How the data is prepared</h2>
+  <ul>
+    <li><b>The files.</b> Eurostat gives one file per country listing its air routes: for each route, how many
+    passengers, seats and flights per year (2016-2024). Another file gives each airport's passengers per month, up to
+    2026. In total 42 files, uploaded as one zip.</li>
+    <li><b>Bronze, Silver, Gold</b> are three shelves. Bronze: the files exactly as downloaded. Silver: the same data
+    cleaned into normal tables, one row per route per year. Gold: small summary tables that answer the questions.</li>
+    <li><b>The parser.</b> The files are not normal tables: each line packs several pieces of information into one
+    field, with one column per year. The parser cuts them into normal rows.</li>
+    <li><b>Quality checks.</b> Six simple tests: no duplicates, no negative numbers, no impossible months. All pass.</li>
+  </ul>
+
+  <h2>Q1 - Reach: where can you fly?</h2>
+  <ul>
+    <li><b>The network.</b> Europe had about 5,800 air routes in 2019, about 3,000 in 2020 (Covid), and more than
+    6,200 in 2024.</li>
+    <li><b>"One stop" is the key idea.</b> If Lisbon flies to Istanbul, and Istanbul flies to Tokyo, then Lisbon
+    reaches Tokyo with one stop. To find all such trips, the program matches every route's destination with every
+    other route's origin. That is the "join", and it produces 923,384 possible trips: the Big Data part.</li>
+    <li><b>The result.</b> Lisbon flies directly to 106 airports and reaches 562 with one stop (94% of the airports
+    in the data). Porto has fewer direct flights (77) but reaches almost as many (544).</li>
+    <li class="means"><b>What it means:</b> once you accept one stop, Porto is almost as well connected as Lisbon.
+    Of the places Lisbon cannot reach directly, 40% can be reached by changing planes in Istanbul.</li>
+  </ul>
+  <img src="figures/reach.png" alt="Airports reached directly and with one stop from the main Portuguese airports" style="margin-top:6px">
+  <p class="cap">Airports reached from the five main Portuguese airports in 2024: directly (dark) and within one stop (light).</p>
+</div>
+
+<div class="col">
+  <h2>Q2 - Demand: where are the passengers?</h2>
+  <ul>
+    <li><b>The total.</b> Portugal had 67.2 million air passengers in 2025, 22% more than in 2019. Lisbon handles half
+    (36.1 million) and Porto a quarter (16.9 million).</li>
+    <li><b>Counting people once.</b> Someone flying Lisbon to Porto is counted at Lisbon and again at Porto, so domestic
+    passengers are divided by two.</li>
+    <li><b>Seasonality.</b> The busiest month's passengers divided by the quietest month's. Faro's 4.4 means July has
+    4.4 times more passengers than January; Lisbon's 1.5 means it is busy all year.</li>
+    <li><b>Seats occupied.</b> Most big routes fly 80-89% full, but Lisbon-Porto and Lisbon-Faro fly only about 72%
+    full: more than a quarter of their seats are empty.</li>
+  </ul>
+
+  <h2>Q3 - Trend: how is it changing?</h2>
+  <ul>
+    <li><b>Streaming.</b> New monthly data arrives as files. The program reads 2025 first, then 2026, and the second
+    time it reads only the new files, because it keeps a record of what it has already read (the "checkpoint"). The
+    result is exactly the same as recalculating everything from scratch.</li>
+    <li><b>Growth.</b> About 5% a year in 2024 and 2025, and 3.7% in January-April 2026.</li>
+    <li><b>2030.</b> Line A keeps the 2025 growth rate; line B keeps the yearly increase of 2016-2019. They give 86 to
+    91 million passengers: simple reference lines, not a forecast.</li>
+  </ul>
+
+  <div class="conclusion">
+    <h2>Main conclusion</h2>
+    <p>Portugal's air traffic has fully recovered and keeps growing, but more slowly. Lisbon is the hub, yet the
+    regional airports are almost as well connected with one stop. The weak points are Faro's winter and the
+    half-empty domestic flights.</p>
+  </div>
+
+  <h2>Limits</h2>
+  <p>The data only covers routes that touch Europe, so "94%" means 94% of the airports connected to Europe, not of the
+  whole world. Route data ends in 2024; airport data reaches 2026. "One stop" means both routes existed that year:
+  there are no timetables or prices.</p>
+</div>
+</div>
+
+<p class="foot">Sources: Eurostat, datasets avia_par (routes) and avia_paoa (airports), downloaded on 16 November 2026;
+OurAirports (airport names and coordinates). All figures are computed by the notebook
+<i>ABD_Project_Portugal_Air_Connectivity</i>.</p>
+</body>
+</html>
