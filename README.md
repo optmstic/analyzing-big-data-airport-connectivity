@@ -6,10 +6,10 @@ where is demand heading.
 
 | File | What it is |
 |---|---|
-| `notebooks/ABD_Project_Portugal_Air_Connectivity.py` | **The project notebook** (Databricks source format, 31 code cells) |
+| `notebooks/air_connectivity.py` | **The project notebook** (Databricks source format, 31 code cells) |
 | `air_project_data.zip` | **The one data file to upload** (42 small files, 6.6 MB) |
 | `local_test/run_local.py` | Local test that runs every cell on Spark + Delta Lake with the same zip |
-| `data_air/` | The 42 files inside the zip, uncompressed |
+| `data/` | The 42 files inside the zip, uncompressed |
 
 ## How to produce the HTML notebook to submit
 
@@ -55,11 +55,11 @@ Official Eurostat statistics and stored unchanged:
 Route statistics end in 2024 because Eurostat had not published 2025 yet. Airport statistics reach April 2026 for
 Portugal.
 
-## How the project meets the syllabus
+## How the project meets the requirements
 
-| Requirement or evaluation item | Where |
+| Evaluation item | Where |
 |---|---|
-| Apache Spark and Databricks Free Edition | Whole notebook |
+| Apache Spark and Databricks | Whole notebook |
 | Structured, unstructured and streaming data | CSV file, text files parsed with Spark (sections 3 and 4), streaming JSON (section 7.1) |
 | Data organisation concepts of the classes | Medallion architecture, Volume, Delta tables (sections 1 to 4) |
 | Problem definition and motivation | First cell |
