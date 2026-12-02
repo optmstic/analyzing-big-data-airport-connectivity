@@ -6,7 +6,7 @@ where is demand heading.
 
 | File | What it is |
 |---|---|
-| `notebooks/air_connectivity.py` | **The project notebook** (Databricks source format, 31 code cells) |
+| `notebook/air_connectivity.py` | **The project notebook** (Databricks source format, 31 code cells) |
 | `air_project_data.zip` | **The one data file to upload** (42 small files, 6.6 MB) |
 | `local_test/run_local.py` | Local test that runs every cell on Spark + Delta Lake with the same zip |
 | `data/` | The 42 files inside the zip, uncompressed |
