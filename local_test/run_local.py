@@ -19,7 +19,7 @@ matplotlib.use("Agg")
 from pyspark.sql import SparkSession  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOTEBOOK = os.path.join(REPO, "notebooks", "ABD_Project_Portugal_Air_Connectivity.py")
+NOTEBOOK = os.path.join(REPO, "notebooks", "air_connectivity.py")
 WORK = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "/tmp/abd_local_test")
 shutil.rmtree(WORK, ignore_errors=True)
 os.makedirs(os.path.join(WORK, "volume"))
